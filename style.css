@@ -207,7 +207,6 @@ footer.site .brand img{height:80px;margin-bottom:16px}
   .lb-prev,.lb-next{top:auto;bottom:20px}
   .eyebrow{font-size:11px;letter-spacing:.1em}
   .eyebrow::before{width:20px;margin-right:8px}
-  .eb-place{display:none}
 }
 
 /* Big screens (large monitors, TVs): scale the whole layout up so it looks like a laptop, only bigger */
