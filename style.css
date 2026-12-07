@@ -190,10 +190,10 @@ footer.site .brand img{height:80px;margin-bottom:16px}
   .photo-stack{max-width:560px}
 }
 @media (max-width:860px){
-  header.site nav{position:fixed;inset:78px 0 auto 0;background:var(--ink-2);padding:10px 24px 26px;transform:translateY(-140%);transition:.3s;z-index:-1}
+  header.site nav{position:fixed;top:78px;right:16px;left:auto;width:min(280px,calc(100vw - 32px));max-height:calc(100vh - 94px);overflow-y:auto;background:var(--ink-2);padding:8px 18px 12px;border-radius:0 0 12px 12px;box-shadow:0 12px 24px rgba(0,0,0,.28);transform:translateY(-140%);transition:.3s;z-index:-1}
   header.site nav.open{transform:none}
-  header.site nav ul{flex-direction:column;gap:4px}
-  header.site nav a{display:block;padding:12px 0}
+  header.site nav ul{flex-direction:column;gap:0}
+  header.site nav a{display:block;padding:8px 0;font-size:14px}
   .burger{display:block}
 }
 @media (max-width:600px){
