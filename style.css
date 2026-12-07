@@ -154,7 +154,7 @@ form.panel{background:var(--bg-soft);border-radius:var(--radius);padding:38px;di
 form.panel h3{font-size:22px}
 .full{grid-column:1/-1}
 label{font:600 13.5px Montserrat,sans-serif;color:var(--ink);display:block;margin-bottom:7px}
-input,select,textarea{width:100%;padding:13px 15px;border:1px solid #d9dde1;border-radius:8px;font:15px Inter,sans-serif;background:#fff;color:var(--text);transition:.2s}
+input,select,textarea{width:100%;padding:13px 15px;border:1px solid #d9dde1;border-radius:8px;font:16px Inter,sans-serif;background:#fff;color:var(--text);transition:.2s}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(43,184,234,.18)}
 textarea{min-height:130px;resize:vertical}
 .form-note{font-size:14px;color:var(--muted)}
