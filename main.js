@@ -14,7 +14,7 @@ const PAGES = [
   ['/', 'Home'], ['about', 'About'], ['projects', 'Projects'],
   ['careers', 'Careers'], ['contact', 'Contact'],
 ];
-const page = p => (p.split('/').pop() || 'index').toLowerCase().replace(/\.html$/, '');
+const page = p => (p.replace(/\/$/, '').split('/').pop() || 'index').toLowerCase().replace(/\.html$/, '');
 const here = page(location.pathname);
 
 // ===== Header =====

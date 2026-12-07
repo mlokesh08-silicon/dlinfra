@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dlinfraprojects.com/</loc></url>
-  <url><loc>https://dlinfraprojects.com/about.html</loc></url>
-  <url><loc>https://dlinfraprojects.com/projects.html</loc></url>
-  <url><loc>https://dlinfraprojects.com/careers.html</loc></url>
-  <url><loc>https://dlinfraprojects.com/contact.html</loc></url>
-  <url><loc>https://dlinfraprojects.com/terms.html</loc></url>
-  <url><loc>https://dlinfraprojects.com/privacy.html</loc></url>
+  <url><loc>https://dlinfraprojects.com/about</loc></url>
+  <url><loc>https://dlinfraprojects.com/projects</loc></url>
+  <url><loc>https://dlinfraprojects.com/careers</loc></url>
+  <url><loc>https://dlinfraprojects.com/contact</loc></url>
+  <url><loc>https://dlinfraprojects.com/terms</loc></url>
+  <url><loc>https://dlinfraprojects.com/privacy</loc></url>
 </urlset>
