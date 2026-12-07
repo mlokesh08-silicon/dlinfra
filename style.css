@@ -207,15 +207,6 @@ footer.site .brand img{height:80px;margin-bottom:16px}
   .lb-prev,.lb-next{top:auto;bottom:20px}
 }
 
-/* Floating WhatsApp button */
-.wa-float{position:fixed;right:20px;bottom:20px;z-index:90;display:grid;place-items:center;width:52px;height:52px;background:#25D366;border-radius:50%;box-shadow:0 8px 22px -6px rgba(37,211,102,.6);transition:.25s}
-.wa-float svg{width:28px;height:28px}
-.wa-float:hover{background:#1ebe5b;transform:translateY(-3px)}
-.wa-float::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25D366;animation:wa-pulse 2.2s ease-out infinite;pointer-events:none}
-@keyframes wa-pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35);opacity:0}}
-@media (max-width:600px){.wa-float{right:16px;bottom:16px}}
-@media (prefers-reduced-motion:reduce){.wa-float::before{animation:none}}
-
 /* Big screens (large monitors, TVs): scale the whole layout up so it looks like a laptop, only bigger */
 @media (min-width:1800px){html{zoom:1.15}}
 @media (min-width:2100px){html{zoom:1.3}}
