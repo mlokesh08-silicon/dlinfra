@@ -34,7 +34,7 @@ document.getElementById('site-footer').outerHTML = `
       <p>Infrastructure, public works and urban art for municipal corporations, government bodies and private clients across Andhra Pradesh.</p>
     </div>
     <div><h5>Quick Links</h5><ul>${PAGES.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
-    <div><h5>What We Do</h5><ul><li>Wall Art &amp; Murals</li><li>Road Marking &amp; Safety</li><li>Road Laying &amp; Public Works</li><li>CC Roads</li><li>Railway Platforms</li><li>Interiors &amp; Branding</li></ul></div>
+    <div><h5>What We Do</h5><ul><li>Wall Art &amp; Murals</li><li>Road Marking &amp; Safety</li><li>CC Roads &amp; Public Works</li><li>Railway Platforms</li><li>Interiors &amp; Branding</li><li>Fountains &amp; Residential</li></ul></div>
     <div><h5>Reach Us</h5>
       <p style="margin-bottom:12px">${DL.address.replace(', Guntur', ',<br>Guntur')}</p>
       ${DL.phones.map(p => `<a href="${tel(p)}" style="display:block">📞 ${p}</a>`).join('')}
