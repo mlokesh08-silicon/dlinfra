@@ -11,8 +11,8 @@ const DL = {
 const tel = p => 'tel:' + p.replace(/\s/g, '');
 
 const PAGES = [
-  ['index.html', 'Home'], ['about.html', 'About'], ['projects.html', 'Projects'],
-  ['careers.html', 'Careers'], ['contact.html', 'Contact'],
+  ['/', 'Home'], ['about', 'About'], ['projects', 'Projects'],
+  ['careers', 'Careers'], ['contact', 'Contact'],
 ];
 const page = p => (p.split('/').pop() || 'index').toLowerCase().replace(/\.html$/, '');
 const here = page(location.pathname);
@@ -20,7 +20,7 @@ const here = page(location.pathname);
 // ===== Header =====
 document.getElementById('site-header').outerHTML = `
 <header class="site"><div class="wrap">
-  <a href="index.html" class="brand" aria-label="DL Infra home"><img src="assets/logo.png" alt="DL Infra logo"></a>
+  <a href="/" class="brand" aria-label="DL Infra home"><img src="assets/logo.png" alt="DL Infra logo"></a>
   <nav id="nav"><ul>${PAGES.map(([h, t]) => `<li><a href="${h}"${page(h) === here ? ' class="active" aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
   <button class="burger" id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>`;
@@ -30,7 +30,7 @@ document.getElementById('site-footer').outerHTML = `
 <footer class="site"><div class="wrap">
   <div class="foot-grid">
     <div>
-      <a href="index.html" class="brand"><img src="assets/logo.png" alt="DL Infra"></a>
+      <a href="/" class="brand"><img src="assets/logo.png" alt="DL Infra"></a>
       <p class="tagline">${DL.tagline}</p>
       <p>Infrastructure, public works and urban art for municipal corporations, government bodies and private clients across Andhra Pradesh.</p>
     </div>
@@ -44,7 +44,7 @@ document.getElementById('site-footer').outerHTML = `
   </div>
   <div class="copy">
     <span>© ${new Date().getFullYear()} DL Infra. All rights reserved.</span>
-    <nav><a href="terms.html">Terms &amp; Conditions</a><a href="privacy.html">Privacy Policy</a></nav>
+    <nav><a href="terms">Terms &amp; Conditions</a><a href="privacy">Privacy Policy</a></nav>
   </div>
 </div></footer>`;
 
