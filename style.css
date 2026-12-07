@@ -7,6 +7,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{font-family:Inter,system-ui,sans-serif;color:var(--text);line-height:1.65;background:#fff}
 h1,h2,h3,h4,h5{font-family:Montserrat,sans-serif;color:var(--ink);line-height:1.2}
 a{color:inherit;text-decoration:none}
@@ -27,19 +28,14 @@ section{padding:96px 0}
 .btn-dark:hover{background:var(--cyan-d)}
 
 /* Top bar + header */
-.topbar{background:var(--ink);color:#b9c0c7;font-size:13.5px}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
-.topbar a{color:var(--cyan);font-weight:600}
-.topbar a:hover{color:#fff}
 header.site{position:sticky;top:0;z-index:50;background:var(--ink-2);box-shadow:0 2px 20px rgba(0,0,0,.25)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
 .brand img{height:62px;width:auto;border-radius:6px}
-nav ul{display:flex;gap:32px;list-style:none}
-nav a{color:#e8ecef;font:600 15px Montserrat,sans-serif;position:relative;padding:6px 0}
-nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.25s}
-nav a:hover::after,nav a.active::after{width:100%}
-nav a.active{color:#fff}
-.nav-cta{padding:11px 22px}
+header.site nav ul{display:flex;gap:32px;list-style:none}
+header.site nav a{color:#e8ecef;font:600 15px Montserrat,sans-serif;position:relative;padding:6px 0}
+header.site nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);transition:.25s}
+header.site nav a:hover::after,header.site nav a.active::after{width:100%}
+header.site nav a.active{color:#fff}
 .burger{display:none;background:none;border:0;cursor:pointer;width:36px;height:36px}
 .burger span{display:block;height:3px;background:#fff;margin:6px 0;border-radius:2px}
 
@@ -100,8 +96,10 @@ nav a.active{color:#fff}
 .filters button.on,.filters button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
 .gallery.home{margin-top:56px}
-.proj{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/3.2;display:block;cursor:zoom-in;background:var(--ink);border:0;text-align:left;width:100%}
+.proj{border-radius:var(--radius);overflow:hidden;position:relative;aspect-ratio:4/3.2;display:block;background:var(--ink);border:0;text-align:left;width:100%}
 .proj.hide{display:none}
+.proj[data-lightbox]{cursor:zoom-in}
+.proj:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .proj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .proj:hover img{transform:scale(1.06)}
 .proj .meta{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 22px;background:linear-gradient(transparent,rgba(10,12,14,.92))}
@@ -110,6 +108,7 @@ nav a.active{color:#fff}
 .proj small{color:#c3cad0;font-size:14px}
 .lightbox{position:fixed;inset:0;background:rgba(8,9,10,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:30px;flex-direction:column;gap:16px}
 .lightbox.open{display:flex}
+body.lb-lock{overflow:hidden}
 .lightbox img{max-height:80vh;max-width:min(1200px,100%);border-radius:10px}
 .lightbox p{color:#fff;font:600 17px Montserrat,sans-serif}
 .lightbox button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
@@ -179,8 +178,9 @@ footer.site .brand img{height:80px;margin-bottom:16px}
 .copy{border-top:1px solid rgba(255,255,255,.08);margin-top:56px;padding:22px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px}
 .copy nav{display:flex;gap:20px}
 
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
 
 @media (max-width:1000px){
   .grid-3,.gallery{grid-template-columns:1fr 1fr}
@@ -195,9 +195,6 @@ footer.site .brand img{height:80px;margin-bottom:16px}
   header.site nav ul{flex-direction:column;gap:4px}
   header.site nav a{display:block;padding:12px 0}
   .burger{display:block}
-  .nav-cta{display:none}
-  .topbar .wrap{justify-content:center;text-align:center}
-  .topbar .hide-sm{display:none}
 }
 @media (max-width:600px){
   section{padding:70px 0}
@@ -211,10 +208,10 @@ footer.site .brand img{height:80px;margin-bottom:16px}
 }
 
 /* Floating WhatsApp button */
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;height:58px;padding:0 20px 0 15px;border-radius:30px;font:700 15px Montserrat,sans-serif;box-shadow:0 10px 28px -6px rgba(37,211,102,.6);transition:.25s}
-.wa-float svg{width:30px;height:30px;flex:0 0 30px}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:90;display:grid;place-items:center;width:52px;height:52px;background:#25D366;border-radius:50%;box-shadow:0 8px 22px -6px rgba(37,211,102,.6);transition:.25s}
+.wa-float svg{width:28px;height:28px}
 .wa-float:hover{background:#1ebe5b;transform:translateY(-3px)}
 .wa-float::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25D366;animation:wa-pulse 2.2s ease-out infinite;pointer-events:none}
 @keyframes wa-pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35);opacity:0}}
-@media (max-width:600px){.wa-float{width:58px;padding:0;justify-content:center;right:16px;bottom:16px}.wa-float span{display:none}}
+@media (max-width:600px){.wa-float{right:16px;bottom:16px}}
 @media (prefers-reduced-motion:reduce){.wa-float::before{animation:none}}
